@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Library.Api.Controllers;
 
-/// <summary>„თხელი“ კონტროლერი წიგნებისთვის. ყველა წესი BookService-შია.</summary>
+/// <summary>კონტროლერი წიგნებისთვის. ყველა წესი BookService-შია.</summary>
 [ApiController]
 [Route("api/books")]
 public sealed class BooksController(IBookService books) : ControllerBase

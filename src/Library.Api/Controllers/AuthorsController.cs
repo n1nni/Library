@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Library.Api.Controllers;
 
 /// <summary>
-/// „თხელი“ კონტროლერი: HTTP → სერვისის გამოძახება → სტატუს კოდი.
+/// კონტროლერი: HTTP → სერვისის გამოძახება → სტატუს კოდი.
 /// აქ არ არის: if-ები ბიზნეს-წესებზე, try/catch, რეპოზიტორიასთან პირდაპირი მუშაობა.
 /// </summary>
 [ApiController]
@@ -14,17 +14,19 @@ public sealed class AuthorsController(IAuthorService authors, IBookService books
 {
     /// <summary>ყველა ავტორი (წიგნების რაოდენობით).</summary>
     [HttpGet]
-    [ProducesResponseType(typeof(IReadOnlyList<AuthorDto>), StatusCodes.Status200OK)]
-    public async Task<ActionResult<IReadOnlyList<AuthorDto>>> GetAll(CancellationToken ct) =>
-        Ok(await authors.GetAllAsync(ct));
+    public async Task<ActionResult<IReadOnlyList<AuthorDto>>> GetAll(CancellationToken ct)
+    {
+        return Ok(await authors.GetAllAsync(ct));
+    }
 
     /// <summary>ერთი ავტორი.</summary>
     [HttpGet("{id:int}")]
     [ProducesResponseType(typeof(AuthorDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
-    public async Task<ActionResult<AuthorDto>> GetById(int id, CancellationToken ct) =>
-        Ok(await authors.GetByIdAsync(id, ct));
-
+    public async Task<ActionResult<AuthorDto>> GetById(int id, CancellationToken ct)
+    {
+        return Ok(await authors.GetByIdAsync(id, ct));
+    }
     /// <summary>ავტორის წიგნები.</summary>
     [HttpGet("{id:int}/books")]
     [ProducesResponseType(typeof(IReadOnlyList<BookDto>), StatusCodes.Status200OK)]

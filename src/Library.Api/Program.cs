@@ -8,8 +8,6 @@ var builder = WebApplication.CreateBuilder(args);
 
 // ---- სერვისები (DI) ----
 
-// ქართული ტექსტი JSON-ში წასაკითხად (და არა "\u10E5..." სახით).
-// ორი ადგილი: კონტროლერების JSON და ProblemDetails-ის JSON.
 var encoder = JavaScriptEncoder.Create(UnicodeRanges.All);
 builder.Services
     .AddControllers()
@@ -19,7 +17,7 @@ builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.Encoder = enc
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// შეცდომები → ProblemDetails (RFC 9457)
+// შეცდომები → ProblemDetails
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<AppExceptionHandler>();
 

@@ -15,9 +15,9 @@ public interface IAuthorRepository
     /// <summary>ინახავს ახალ ავტორს და აბრუნებს მას მინიჭებული Id-ით.</summary>
     Task<Author> AddAsync(Author author, CancellationToken ct = default);
 
-    /// <summary>false — თუ ასეთი Id არ არსებობს.</summary>
+    /// <summary>false - თუ ასეთი Id არ არსებობს.</summary>
     Task<bool> UpdateAsync(Author author, CancellationToken ct = default);
 
-    /// <summary>false — თუ ასეთი Id არ არსებობს.</summary>
+    /// <summary>false - თუ ასეთი Id არ არსებობს.</summary>
     Task<bool> DeleteAsync(int id, CancellationToken ct = default);
 }
