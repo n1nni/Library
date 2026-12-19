@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Application: ბიზნეს-ლოგიკა (სერვისები), DTO-ები, რეპოზიტორიების ინტერფეისები.
+       არ იცის არც HTTP-ზე, არც იმაზე, სად ინახება მონაცემი. -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\Library.Domain\Library.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.2" />
+  </ItemGroup>
+
+</Project>

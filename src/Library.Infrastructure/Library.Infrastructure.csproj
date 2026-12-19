@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Infrastructure: სად და როგორ ინახება მონაცემი. ახლა — მეხსიერებაში.
+       დავალება 5: აქვე დაემატება EF Core რეალიზაცია. -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\Library.Application\Library.Application.csproj" />
+  </ItemGroup>
+
+</Project>

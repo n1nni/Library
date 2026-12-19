@@ -1,0 +1,130 @@
+@host = https://localhost:7001
+
+### ===== ავტორები =====
+
+### ყველა ავტორი
+GET {{host}}/api/authors
+Accept: application/json
+
+### ერთი ავტორი
+GET {{host}}/api/authors/5
+
+### ავტორის წიგნები
+GET {{host}}/api/authors/5/books
+
+### ახალი ავტორი → 201 + Location
+POST {{host}}/api/authors
+Content-Type: application/json
+
+{
+  "fullName": "გალაკტიონ ტაბიძე",
+  "birthYear": 1892,
+  "country": "საქართველო"
+}
+
+### ვალიდაცია → 400 (FullName ძალიან მოკლეა, BirthYear დიაპაზონს გარეთ)
+POST {{host}}/api/authors
+Content-Type: application/json
+
+{
+  "fullName": "ა",
+  "birthYear": 3000
+}
+
+### ავტორის განახლება → 204
+PUT {{host}}/api/authors/7
+Content-Type: application/json
+
+{
+  "fullName": "ნიკო ლორთქიფანიძე",
+  "birthYear": 1880,
+  "country": "საქართველო"
+}
+
+### ბიზნეს-წესი → 400 (დაბადება წიგნის გამოცემაზე გვიან)
+PUT {{host}}/api/authors/1
+Content-Type: application/json
+
+{
+  "fullName": "ილია ჭავჭავაძე",
+  "birthYear": 1900,
+  "country": "საქართველო"
+}
+
+### წაშლა ავტორის, რომელსაც წიგნები აქვს → 409
+DELETE {{host}}/api/authors/1
+
+### წაშლა ავტორის წიგნების გარეშე → 204 (მეორედ → 404)
+DELETE {{host}}/api/authors/7
+
+
+### ===== წიგნები =====
+
+### ყველა წიგნი
+GET {{host}}/api/books
+
+### ერთი წიგნი
+GET {{host}}/api/books/6
+
+### არარსებული → 404
+GET {{host}}/api/books/999
+
+### ახალი წიგნი (ISBN დეფისებით — სერვისი ნორმალიზებას უკეთებს) → 201
+POST {{host}}/api/books
+Content-Type: application/json
+
+{
+  "title": "ჯაყოს ხიზნები — ხელახალი გამოცემა",
+  "isbn": "978-0-00-000999-9",
+  "year": 1990,
+  "genre": "რომანი",
+  "authorId": 3
+}
+
+### დუბლიკატი ISBN → 409 (იგივე ISBN, რაც წიგნ #1-ს აქვს, ოღონდ დეფისებით)
+POST {{host}}/api/books
+Content-Type: application/json
+
+{
+  "title": "დუბლიკატი",
+  "isbn": "978-0-00-000001-1",
+  "year": 2000,
+  "authorId": 1
+}
+
+### არარსებული ავტორი → 400
+POST {{host}}/api/books
+Content-Type: application/json
+
+{
+  "title": "უცნობი",
+  "isbn": "9780000001001",
+  "year": 2000,
+  "authorId": 999
+}
+
+### წელი ავტორის დაბადებამდე → 400
+POST {{host}}/api/books
+Content-Type: application/json
+
+{
+  "title": "ძალიან ადრეული",
+  "isbn": "9780000001002",
+  "year": 1800,
+  "authorId": 5
+}
+
+### წიგნის განახლება → 204
+PUT {{host}}/api/books/9
+Content-Type: application/json
+
+{
+  "title": "გზაზე ერთი კაცი მიდიოდა",
+  "isbn": "9780000000097",
+  "year": 1973,
+  "genre": "რომანი",
+  "authorId": 6
+}
+
+### წაშლა → 204
+DELETE {{host}}/api/books/9
